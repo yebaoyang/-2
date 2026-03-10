@@ -28,7 +28,7 @@ namespace 叶宝阳2.Models
         /// </summary>
         [Required]
         [MaxLength(100)]
-        public string Password { get; set; } = string.Empty;
+        public string PasswordHash { get; set; } = string.Empty; // 存储BCrypt哈希
 
         /// <summary>
         /// 邮箱（可选）
@@ -47,5 +47,7 @@ namespace 叶宝阳2.Models
         /// 是否启用
         /// </summary>
         public bool IsEnabled { get; set; } = true;
+
+        public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
     }
 }

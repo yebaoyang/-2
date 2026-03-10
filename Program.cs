@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using System;
 using System.Text;
 using 叶宝阳2.DBContext;
 using 叶宝阳2.Utils;
@@ -157,6 +158,13 @@ app.UseAuthorization();
 
 // 5. 映射控制器路由
 app.MapControllers();
+
+// 自动迁移数据库（开发环境）
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<SqlServerDBContext>();
+    db.Database.Migrate();
+}
 
 // 6. 启动应用程序
 app.Run(); // 语句结束分号

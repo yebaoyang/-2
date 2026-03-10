@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <!-- SQL Server EF Core 核心依赖 -->
+	  <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.2" />
     <!-- EF Core 工具包（仅开发用） -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.2">
